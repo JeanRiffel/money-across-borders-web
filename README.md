@@ -77,4 +77,20 @@ npm run dev     # next dev -p 3001
 npm run build   # production build
 npm run start   # serve the production build on port 3001
 npm run lint    # eslint
+npm test        # vitest run: all unit tests once, then exit
 ```
+
+## Tests
+
+Unit tests use **Vitest + React Testing Library on jsdom** (set up per Next's bundled guide,
+`node_modules/next/dist/docs/01-app/02-guides/testing/vitest.md`). They live under `__tests__/`, mirroring
+the path of the file they test, and need no backend running: mock `fetch` for components that call
+`/api/*`, and mock `next/navigation` for components that use the router.
+
+```bash
+npm test                          # run once (CI and the pre-merge check)
+npx vitest                        # watch mode while developing
+npx vitest run __tests__/lib      # only the tests under a path
+```
+
+Config is in `vitest.config.mts`; `vitest.setup.ts` cleans up the rendered DOM after each test.
